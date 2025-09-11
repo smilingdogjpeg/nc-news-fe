@@ -1,7 +1,9 @@
 <h1>NC News Frontend</h1>
 
 A news aggregation site built to practice full-stack development fundamentals.  Developed using a Node.js framework, using TTD - with testing implemented using Jest and Supertest.  The project includes a RESTful backend API with database integration and a responsive frontend interface.  This practice project is currently unfinished and I intend to add features, as well as improve upon the UI and accessability. </br>
-Backend repository: https://github.com/smilingdogjpeg/nc-news
+
+<strong>Deployed:</strong> https://northcoders-news-online.netlify.app/</br>
+<strong>Backend repository:</strong> https://github.com/smilingdogjpeg/nc-news
 
 <h2>Frontend Features</h2>
 <ul>
