@@ -25,14 +25,13 @@ export function addComment(articleId, newComment) {
         body: JSON.stringify(newComment),
     }).then((res) => {
         if (!res.ok) {
-            if (res.status === 400) {
-                throw new Error("Invalid username. Please enter a registered user.");
-            }
-            throw new Error(`Error: ${res.status}`);
+            return res.json().then((data) => {
+                throw new Error(data?.msg || `Error: ${res.status}`);
+            });
         }
         return res.json();
     });
-};
+}
 
 export function deleteComment(commentId) {
     return fetch(`https://nc-news-wq73.onrender.com/api/comments/${commentId}`, {

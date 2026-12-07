@@ -15,13 +15,13 @@ function AddComment({ article_id, setComments }) {
         setSubmitEnable(false)
 
         const newComment = {
-            author: currentUser.username,
+            username: currentUser.username,
             body: optimisticComment,
         }
 
         addComment(article_id, newComment)
             .then((data) => {
-                setComments((prev) => [data.newComment, ...prev]);
+                setComments((prev) => [data.comment, ...prev]);
                 setOptimisticComment("");
             })
             .catch((err) => {
