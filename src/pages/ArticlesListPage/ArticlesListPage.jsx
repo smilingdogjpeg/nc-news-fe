@@ -2,12 +2,13 @@ import { useState, useEffect } from "react"
 import './ArticlesListPage.css'
 import { Link } from "react-router-dom";
 import { formatDate } from "../../utils";
+import { API_URL } from "../../api";
 
 function ArticlesListPage() {
     const [articles, setArticles] = useState([])
 
     useEffect(() => {
-        fetch(`https://nc-news-wq73.onrender.com/api/articles`)
+        fetch(`${API_URL}/articles`)
             .then(response => response.json())
             .then((data) => {
                 setArticles(data.articles)

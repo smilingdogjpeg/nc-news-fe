@@ -6,6 +6,7 @@ import '../../components/Comments/Comments.css'
 import Voter from "../../components/Voter";
 import AddComment from "../../components/Comments/AddComment";
 import DeleteComment from "../../components/Comments/DeleteComment";
+import { API_URL } from "../../api";
 
 function ArticlePage() {
     const { article_id } = useParams()
@@ -16,8 +17,8 @@ function ArticlePage() {
     useEffect(() => {
         setLoading(true)
         Promise.all([
-            fetch(`https://nc-news-wq73.onrender.com/api/articles/${article_id}`).then(response => response.json()),
-            fetch(`https://nc-news-wq73.onrender.com/api/articles/${article_id}/comments`).then(response => response.json())
+            fetch(`${API_URL}/articles/${article_id}`).then(response => response.json()),
+            fetch(`${API_URL}/articles/${article_id}/comments`).then(response => response.json())
         ])
             .then(([dataArticle, dataComments]) => {
                 setArticle(dataArticle.article)
