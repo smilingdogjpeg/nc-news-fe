@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import './TopicsPage.css'
+import { API_URL } from "../../api";
 
 function TopicsPage() {
     const [topics, setTopics] = useState([])
 
     useEffect(() => {
-        fetch('https://nc-news-wq73.onrender.com/api/topics')
+        fetch(`${API_URL}/topics`)
         .then(response => response.json())
         .then((data) => {
             setTopics(data.topics)

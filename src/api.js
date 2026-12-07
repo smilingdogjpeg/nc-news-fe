@@ -1,5 +1,7 @@
+export const API_URL = import.meta.env.VITE_API_URL;
+
 export function voteUpdater(id, type, increment) {
-    return fetch(`https://nc-news-wq73.onrender.com/api/${type}/${id}`, {
+    return fetch(`${API_URL}/${type}/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ inc_votes: increment }),
@@ -17,7 +19,7 @@ export function voteUpdater(id, type, increment) {
 }
 
 export function addComment(articleId, newComment) {
-    return fetch(`https://nc-news-wq73.onrender.com/api/articles/${articleId}/comments`, {
+    return fetch(`${API_URL}/articles/${articleId}/comments`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json; charset=UTF-8",
@@ -34,7 +36,7 @@ export function addComment(articleId, newComment) {
 }
 
 export function deleteComment(commentId) {
-    return fetch(`https://nc-news-wq73.onrender.com/api/comments/${commentId}`, {
+    return fetch(`${API_URL}/comments/${commentId}`, {
         method: "DELETE",
     }).then((res) => {
         if (!res.ok) {
