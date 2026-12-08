@@ -1,45 +1,89 @@
-<h1>NC News Frontend</h1>
+# NC News
 
-A news aggregation site built to practice full-stack development fundamentals.  Developed using a Node.js framework, using TTD - with testing implemented using Jest and Supertest.  The project includes a RESTful backend API with database integration and a responsive frontend interface.  This practice project is currently unfinished and I intend to add features, as well as improve upon the UI and accessability. </br>
+A Reddit-style news site built with **React**: browse articles, read the discussion, vote, and join in with comments. It's the frontend for my [NC News API](https://github.com/smilingdogjpeg/nc-news), built to practise full-stack development fundamentals.
 
-<strong>Deployed:</strong> https://northcoders-news-online.netlify.app/</br>
-<strong>Backend repository:</strong> https://github.com/smilingdogjpeg/nc-news
+- **Live site:** https://northcoders-news-online.netlify.app/
+- **Backend repository:** https://github.com/smilingdogjpeg/nc-news
+- **Live API:** https://nc-news-api-aez1.onrender.com/api
 
-<h2>Frontend Features</h2>
-<ul>
-  <li>View a list of all articles, sorted by most recently added</li>
-  <li>View indiviual articles on their own page</li>
-  <li>Upvote and downvote both articles and comments</li>
-  <li>View all comments on an article</li>
-  <li>Add comments</li>
-  <li>Delete your comments</li>
-</ul>
-
-<h2>Tech Stack</h2>
-<ul>
-  <li><strong>Frontend: React, CSS, HTML, Lighthouse</strong></li>
-  <li><strong>Backend: Node.js, Express, PostgreSQL</strong></li>
-</ul>
-
-<h2>Prerequisites</h2>
-<ul>
-<li>Node.js v24.1.0 or higher</li>
-<li>npm</li>
-</ul>
-
-<h2>Running the App</h2>
-<ol>
-<li>Install npm</li>
-<li>Run the app using "npm run dev" which will run locally by default</li></ol>
+> The API runs on a free hosting tier, so if the site has been idle, the first load can take around 30 seconds while the server wakes up.
 
 
-<h2>API Endpoints</h2>
+## Features
 
-|Endpoint	|Description|
-|:----------- |:----------|
-|GET /api/topics|	Fetch all topics|
-|GET /api/articles|	Fetch all articles|
-|GET /api/articles/article_id|	Fetch article by topic|
-|PATCH /api/articles/article_id|	Amends votes for an article|
-|POST /api/articles/article_id/comments|	Add a comment to an article|
+- Browse all articles, newest first, with author, date, topic, votes and comment count
+- Open an article to read it in full, along with its comments
+- Upvote and downvote articles and comments
+- Post a comment on an article
+- Delete your own comments
+- Browse the list of topics
 
+You're signed in as the demo user **jessjelly**, so you can post and delete comments without creating an account.
+
+## Tech stack
+
+- **React 19** with **React Router 7**
+- **Vite** for the dev server and production build
+- **ESLint** for linting
+- **Lighthouse** for performance and accessibility audits
+- Hosted on **Netlify**, with continuous deployment from `main`
+
+## Running it locally
+
+**Requirements:** Node.js v20 or higher, and npm.
+
+1. **Clone and install:**
+   ```bash
+   git clone https://github.com/smilingdogjpeg/nc-news-fe.git
+   cd nc-news-fe
+   npm install
+   ```
+
+2. **Choose which API to use.** The app reads the API address from `VITE_API_URL`:
+
+   | File | Used by | Points at |
+   | :-- | :-- | :-- |
+   | `.env.development` | `npm run dev` | `http://localhost:9090/api`, a local copy of the [backend](https://github.com/smilingdogjpeg/nc-news) |
+   | `.env.production` | `npm run build` | the live API on Render |
+
+   To develop without running the backend yourself, create a `.env.development.local` file (gitignored) with the live address:
+   ```
+   VITE_API_URL=https://nc-news-api-aez1.onrender.com/api
+   ```
+
+3. **Start the dev server:**
+   ```bash
+   npm run dev          # http://localhost:5173
+   ```
+
+### Other scripts
+
+| Command | What it does |
+| :-- | :-- |
+| `npm run build` | Builds the production site into `dist/` |
+| `npm run preview` | Serves the production build locally, to check it before deploying |
+| `npm run lint` | Runs ESLint |
+
+## Project structure
+
+```
+src/
+├── api.js          # all API calls, plus the API_URL from the env files
+├── User.jsx        # the demo user
+├── components/     # Header, NavBar, Voter, comment form and delete button
+└── pages/          # ArticlesListPage, ArticlePage, TopicsPage
+public/
+└── _redirects      # lets Netlify hand every route to React Router
+```
+
+## Deployment
+
+Netlify rebuilds and publishes the site whenever `main` changes. `public/_redirects` contains `/* /index.html 200`, so links like `/articles/3` load correctly when refreshed or shared.
+
+## What I'd improve next
+
+- Error and loading states on every page, so a failed request shows a message instead of a blank page
+- Filtering articles by topic, and sorting controls on the article list
+- Real user sign-in in place of the demo user
+- Component tests with React Testing Library
+- An accessibility pass based on Lighthouse results
