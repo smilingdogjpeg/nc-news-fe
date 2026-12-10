@@ -13,11 +13,18 @@ function ArticlePage() {
     const [article, setArticle] = useState([])
     const [comments, setComments] = useState([])
     const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
 
     useEffect(() => {
         setLoading(true)
+        setError(null)
         Promise.all([
-            fetch(`${API_URL}/articles/${article_id}`).then(response => response.json()),
+            fetch(`${API_URL}/articles/${article_id}`).then((response) => {
+                if (!response.ok) {
+                throw new Error("Article not found");
+                }
+                return response.json();
+            }),
             fetch(`${API_URL}/articles/${article_id}/comments`).then(response => response.json())
         ])
             .then(([dataArticle, dataComments]) => {
@@ -27,12 +34,13 @@ function ArticlePage() {
             })
             .catch((err) => {
                 console.log(err)
+                setError(err)
                 setLoading(false)
-
             })
     }, [article_id])
 
     if (loading) return <p className="loading">Loading...</p>
+    if (error) return <p className="error" role="alert">{error.message}</p>
 
     const formattedArticleDate = formatDate(article.created_at)
 
