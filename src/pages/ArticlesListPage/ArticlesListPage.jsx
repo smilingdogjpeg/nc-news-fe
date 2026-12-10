@@ -6,18 +6,31 @@ import { API_URL } from "../../api";
 
 function ArticlesListPage() {
     const [articles, setArticles] = useState([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
 
     useEffect(() => {
         fetch(`${API_URL}/articles`)
-            .then(response => response.json())
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Couldn't load articles");
+                }
+                return response.json();
+            })
             .then((data) => {
                 setArticles(data.articles)
+                setLoading(false)
             })
-            .catch(err => console.log(err));
+            .catch((err) => {
+                console.log(err)
+                setLoading(false)
+                setError(new Error("Couldn't load articles"))
+            })
     }, [])
 
 
-    if (!articles.length) return <p className="loading">Loading...</p>;
+    if (loading) return <p className="loading">Loading...</p>;
+    if (error) return <p className="error" role="alert">{error.message}</p>
 
     return (
         <div className="articles-container">
