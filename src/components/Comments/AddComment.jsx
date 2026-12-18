@@ -44,7 +44,7 @@ function AddComment({ article_id, setComments }) {
                     placeholder="new comment..."
                 />
                 {error && <p className="error-message">{error}</p>}
-                <button className="new-comment-submit-buton" type="submit" disabled={!submitEnable || !isFormValid}>
+                <button className="new-comment-submit-button" type="submit" disabled={!submitEnable || !isFormValid}>
                     {submitEnable ? "Add Comment" : "Submitting..."}
                 </button>
             </form>

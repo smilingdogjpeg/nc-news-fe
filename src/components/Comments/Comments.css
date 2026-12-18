@@ -42,8 +42,9 @@
 }
 
 .new-comment-container {
-     border: 1px solid #535353;
+    border: 1px solid #535353;
     border-radius: 9px;
+    padding: 1rem;
     display: flex;
     justify-content: center;
 }
@@ -52,16 +53,19 @@
     display: flex;
     flex-direction: column;
     width: 375px;
+    max-width: 100%;
     justify-content: center;
 }
 
 .new-comment-body {
     width: 375px;
+    max-width: 100%;
+    box-sizing: border-box;
     height: 50px;
     font-size: large;
 }
 
-.new-comment-submit-buton{
+.new-comment-submit-button{
     font-size: larger;
     margin-bottom: 1rem;
 }
