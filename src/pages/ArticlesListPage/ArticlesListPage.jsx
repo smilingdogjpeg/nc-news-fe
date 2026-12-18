@@ -3,6 +3,7 @@ import './ArticlesListPage.css'
 import { Link } from "react-router-dom";
 import { formatDate } from "../../utils";
 import { API_URL } from "../../api";
+import Loading from "../../components/Loading/Loading";
 
 function ArticlesListPage() {
     const [articles, setArticles] = useState([])
@@ -29,7 +30,7 @@ function ArticlesListPage() {
     }, [])
 
 
-    if (loading) return <p className="loading">Loading...</p>;
+    if (loading) return <Loading />;
     if (error) return <p className="error" role="alert">{error.message}</p>
 
     return (

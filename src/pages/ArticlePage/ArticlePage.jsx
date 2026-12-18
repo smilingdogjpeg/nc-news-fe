@@ -39,7 +39,7 @@ function ArticlePage() {
             })
     }, [article_id])
 
-    if (loading) return <p className="loading">Loading...</p>
+    if (loading) return <Loading />;
     if (error) return <p className="error" role="alert">{error.message}</p>
 
     const formattedArticleDate = formatDate(article.created_at)
@@ -54,9 +54,9 @@ function ArticlePage() {
 
                 </h2>
                 <img
+                    className="article-img"
                     src={article.article_img_url}
                     alt={article.title}
-                    style={{ maxWidth: '600px' }}
                 /><br />
                 <span className="article-body">{article.body}</span> <br />
                 <Voter id={article.article_id} type="articles" votes={article.votes} />
