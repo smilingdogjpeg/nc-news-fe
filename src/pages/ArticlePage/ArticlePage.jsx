@@ -7,10 +7,11 @@ import Voter from "../../components/Voter";
 import AddComment from "../../components/Comments/AddComment";
 import DeleteComment from "../../components/Comments/DeleteComment";
 import { API_URL } from "../../api";
+import Loading from "../../components/Loading/Loading";
 
 function ArticlePage() {
     const { article_id } = useParams()
-    const [article, setArticle] = useState([])
+    const [article, setArticle] = useState(null)
     const [comments, setComments] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
