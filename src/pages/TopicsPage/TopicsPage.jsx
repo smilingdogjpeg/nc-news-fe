@@ -1,6 +1,7 @@
 import {useState, useEffect} from "react";
 import './TopicsPage.css'
 import {API_URL} from "../../api";
+import Loading from "../../components/Loading/Loading.jsx";
 
 function TopicsPage() {
     const [topics, setTopics] = useState([])
@@ -27,7 +28,7 @@ function TopicsPage() {
     }, [])
 
 
-    if (loading) return <p className="loading">Loading...</p>;
+    if (loading) return <Loading />;
     if (error) return <p className="error" role="alert">{error.message}</p>
 
     return (
