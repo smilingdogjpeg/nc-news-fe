@@ -1,0 +1,38 @@
+.consent-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 1rem 1.5rem;
+    background-color: #1a1a1a;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.consent-banner p {
+    margin: 0;
+    flex: 1 1 20rem;
+}
+
+.consent-banner__buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Same style for both buttons, so neither choice is pushed */
+.consent-banner__buttons button {
+    margin: 0;
+    border-color: currentColor;
+}
+
+@media (prefers-color-scheme: light) {
+    .consent-banner {
+        background-color: #f9f9f9;
+        border-top-color: rgba(0, 0, 0, 0.15);
+    }
+}

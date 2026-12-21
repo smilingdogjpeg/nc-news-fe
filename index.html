@@ -5,12 +5,23 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+
       gtag('consent', 'default', {
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
         analytics_storage: 'denied'
       });
+
+      // Returning visitors: re-apply a saved "granted" choice.
+      // Keep the key and version in sync with ConsentBanner.jsx
+      try {
+        const saved = JSON.parse(localStorage.getItem('nc_news_consent'));
+        if (saved && saved.version === 1 && saved.choice === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      } catch {}
+
       gtag('js', new Date());
     </script>
     <meta charset="UTF-8" />

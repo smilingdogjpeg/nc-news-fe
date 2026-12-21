@@ -5,6 +5,7 @@ import ArticlePage from './pages/ArticlePage/ArticlePage'
 import { Routes, Route } from 'react-router-dom'
 import NavBar from './components/NavBar/NavBar'
 import TopicsPage from './pages/TopicsPage/TopicsPage'
+import ConsentBanner from './components/ConsentBanner/ConsentBanner'
 
 const App = () => {
 
@@ -17,6 +18,7 @@ const App = () => {
         <Route path="/articles/:article_id" element={<ArticlePage/>} />
         <Route path="/topics" element={<TopicsPage/>}/>
       </Routes>
+      <ConsentBanner />
     </div>
   )
 }
